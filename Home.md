@@ -6,4 +6,5 @@ This is the official wiki page for the University of Denver RoboCup Team. It con
 
 * **Getting Started**
     * [Installation Instructions](https://github.com/DU-RoboCup/NAO-engine/wiki/Installation)
-
+* **Architecture**
+    * [Overview](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
