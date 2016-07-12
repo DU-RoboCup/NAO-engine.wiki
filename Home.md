@@ -8,8 +8,8 @@ This is the official wiki page for the University of Denver RoboCup Team. It con
     * [Installation Instructions](https://github.com/DU-RoboCup/NAO-engine/wiki/Installation)
 * **Architecture**
     * [Overview](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
-    * [Contexts](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
-    * [Frames](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
+    * [Contexts](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Contexts)
+    * [Frames](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Frames)
     * [Modules](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
          * [Inter-Module Communication](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
          * [Intents](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Overview)
