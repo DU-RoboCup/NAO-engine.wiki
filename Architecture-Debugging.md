@@ -4,7 +4,7 @@ The heart of our debugging system is a global logger built around [Boost.Log v2]
 
 There are multiple logging levels, and they can be used by simply saying: `LOG_<LOG_LEVEL> << "Some text " << some_variable << " more text";` When called, a log message displaying the time it was logged, the time it was logged since the start of the program, the log level, and if `BOOST_LOG_FUNCTION()` is included in the function, a trace of where the log was called from will be included as well. The log message will be written to console as well as to a file containing other log messages with the same severity level in `NAO-engine/logs`.
 
-A minimum threshold for log severity can be set in the `debugging.h` file with the macro `#define SEVERITY_THRESHOLD logging::trivial::<log_level>. The options for log severity thresholds are as follows:
+A minimum threshold for log severity can be set in the `debugging.h` file with the macro `#define SEVERITY_THRESHOLD logging::trivial::<log_level>`. The options for log severity thresholds are as follows:
 
 * 1. trace
 * 2. info
