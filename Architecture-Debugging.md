@@ -31,6 +31,7 @@ int main(){
     return 0;
 }
 ```
+We then set the severity level in debugging.h: `#define SEVERITY_THRESHOLD logging::trivial::debug`
 
 The output will look something like this:
 
