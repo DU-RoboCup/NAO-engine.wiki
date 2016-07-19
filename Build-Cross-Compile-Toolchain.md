@@ -20,10 +20,10 @@ As we can see - not exactly the easiest thing in the world to do, but the theory
 
 ### Included libraries
 The libraries included in the cross-compilation (as of version 0.0.2) are: 
-    *** libc 
-    *** c++stdlib 
-    *** libboost 
-    *** liblua5.1 
+* libc 
+* c++stdlib 
+* libboost 
+* liblua5.1 
 
 ### Linking Boost
 
