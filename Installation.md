@@ -32,7 +32,7 @@ Change directories to the new folder which will contain your vagrant environment
 
 ## Installing and Building the Engine:
 
-To build the engine once the vagrant box is installed, all we have to do is run the command `cd NAO/NAO-engine` to switch to the root directory for the engine. Then run `./configure.sh` and `./build.sh` to build the entire engine (with GUI support). That's all it takes! No having to worry about dependencies or issues with compilation, as it is all boxed up!
+To build the engine once the vagrant box is installed, all we have to do is run the command `cd NAO/NAO-engine` to switch to the root directory for the engine. Then run `./build.sh` to build the entire engine (with GUI support). That's all it takes! No having to worry about dependencies or issues with compilation, as it is all boxed up!
 
 ## Exiting the Vagrant Environment:
 
