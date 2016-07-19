@@ -19,11 +19,11 @@ Usually, you will want to make use of the build system already present in the ma
 As we can see - not exactly the easiest thing in the world to do, but the theory is relatively clear. You can also easily add a target inside the CMake build system for the main project (which may be easier than trying to compile it yourself). Just copying the generate `a.out` binary to the robot should allow you to execute with all of the included features.
 
 ### Included libraries
-The libraries included in the cross-compilation (as of version 0.0.2) are: </br>
-    - libc </br>
-    - c++stdlib </br>
-    - libboost </br>
-    - liblua5.1 </br>
+The libraries included in the cross-compilation (as of version 0.0.2) are: 
+    * libc 
+    * c++stdlib 
+    * libboost 
+    * liblua5.1 
 
 ### Linking Boost
 
