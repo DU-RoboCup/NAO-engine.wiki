@@ -9,7 +9,7 @@
     * [Frames](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Frames)
     * [Modules](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Modules)
          * [Module Development Tutorial](https://github.com/DU-RoboCup/NAO-engine/wiki/Module-Tutorial)
-         * [Building Modules With Intents](https://github.com/DU-RoboCup/NAO-engine/wiki/Building-Modules-With-Intents)
+         * [Inter-Module Communication Tutorial](https://github.com/DU-RoboCup/NAO-engine/wiki/Inter-Module-Communication-Tutorial)
          * [Inter-Module Communication](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-InterModule-Communication)
     * [Intents](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Intents)
     * [The Bazaar (Shared Memory)](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Bazaar)
