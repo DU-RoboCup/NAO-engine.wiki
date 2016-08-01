@@ -265,7 +265,7 @@ That is, we add the ".module" file to the initialization of the system (that is,
 For more reading, check out the following tutorials!
 
 
-For a tutorial on processing intents in your module, go [HERE]()
+For a tutorial on processing intents in your module, go [HERE](https://github.com/DU-RoboCup/NAO-engine/wiki/Building-Modules-With-Intents)
 
 For a tutorial on using the inter-module memory store (The Bazaar) go [HERE]()
 
