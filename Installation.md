@@ -17,7 +17,7 @@ The entire DU-Robocup system can be installed using Vagrant, a provider for virt
 
 ## Downloading Our Vagrant File:
 
-Change directories to the new folder which will contain your vagrant environment and run the command `wget --no-check-certificate https://raw.githubusercontent.com/DU-RoboCup/vagrant-install/master/Vagrantfile -O Vagrantfile`. This wil overwrite the existing 'Vagrantfile' with our version.
+Change directories to the new folder which will contain your vagrant environment and download the file here: https://raw.githubusercontent.com/DU-RoboCup/vagrant-install/master/Vagrantfile and place it in this directory. It is necessary to replace the existing 'Vagrantfile' with our new version if one already exists.
 
 ## Provisioning the Vagrant box:
 
