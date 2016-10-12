@@ -139,15 +139,10 @@ In this step, we use the LOG_DEBUG to print information in each of the callbacks
 Finally, we need to expose the module for dynamic loading. To do this, we add the following code to the top of the cpp under the include statement:
 
 ````c++
-extern "C"
-{
-	Module* mkrfn() {
-		return HelloWorldModule::Instance();
-	}
-}
+REGISTER_MODULE(HelloWorldModule)
 ```
 
-What this does is exposes the Instance() function of our singleton class to the dynamic module loaded. ** Future versions will have code support for dynamically loading void (*)(void) function references** This allows us to instantiate a single copy of our module, and access a pointer to that module. 
+What this does is exposes the Instance() function of our singleton class to the dynamic module loaded. Make sure that the argument passed to the macro is the *Name of the Class* which contains the module you have created. ** Future versions will have code support for dynamically loading void (*)(void) function references** This allows us to instantiate a single copy of our module, and access a pointer to that module. 
 
 This gives our final class cpp file:
 
