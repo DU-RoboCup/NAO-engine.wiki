@@ -150,12 +150,7 @@ This gives our final class cpp file:
 ```c++
 #include "include/modules/helloworld/HelloWorldModule.h"
 
-extern "C"
-{
-	Module* mkrfn() {
-		return HelloWorldModule::Instance();
-	}
-}
+REGISTER_MODULE(HelloWorldModule)
 
 HelloWorldModule* HelloWorldModule::instance;
 HelloWorldModule* HelloWorldModule::Instance() {
