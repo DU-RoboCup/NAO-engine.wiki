@@ -209,14 +209,14 @@ We now have to add the module to the build (that is, we create a target for the 
 ```cmake
 if (${IS_CROSS} STREQUAL "TRUE")
 	set (CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed")
-	qi_create_lib(HelloWorldModule SHARED "helloworldmodule/helloworldmodule.cpp" "../../include/modules/helloworldmodule/helloworldmodule.h")
-	qi_use_lib(HelloWorldModule luatables lua boost_system boost_log boost_log_setup boost_thread dl)
-        set(Boost_USE_MULTITHREADED ON)
+	add_library(HelloWorldModule SHARED "helloworldmodule/helloworldmodule.cpp" "../../include/modules/helloworldmodule/helloworldmodule.h")
+	target_link_libraries(helloworldmodule luatables lua pthread boost_system-mt boost_log-mt boost_log_setup-mt boost_thread-mt)
+	set(Boost_USE_MULTITHREADED ON)
 else()
 	set (CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed")
-	qi_create_lib(HelloWorldModule SHARED "helloworldmodule/helloworldmodule.cpp" "../../include/modules/helloworldmodule/helloworldmodule.h")
-	qi_use_lib(HelloWorldModule luatables lua boost_system boost_log boost_log_setup boost_thread dl)
-        set(Boost_USE_MULTITHREADED ON)
+	add_library(HelloWorldModule SHARED "helloworldmodule/helloworldmodule.cpp" "../../include/modules/helloworldmodule/helloworldmodule.h")
+	target_link_libraries(HelloWorldModule luatables lua5.1 dl pthread boost_system boost_log_setup boost_log boost_thread dl)
+    set(Boost_USE_MULTITHREADED ON)
 endif()
 ```
 
