@@ -4,7 +4,7 @@ Most people will want to add modules to extend the code. This tutorial should go
 
 ### Creating the files
 
-To begin, we need to create the files necessary for the module. In this tutorial, we will create a module that prints "Hello World" to the screen every time that its' frame is called. This module is going to be called "HelloWorld", and so, we first create two folders, both called `helloworld`, one in the folder `include/modules` and one in the folder `src/modules`. We then create the `"HelloWorldModule.h"` file in the `include/modules/hellowrold` directory, and the `"HelloWorldModule.cpp"` file in the `src/modules/helloworld` directory. These two files will form the base code for our module.
+To begin, we need to create the files necessary for the module. In this tutorial, we will create a module that prints "Hello World" to the screen every time that its' frame is called. This module is going to be called "HelloWorld", and so, we first create two folders, both called `helloworld`, one in the folder `include/modules` and one in the folder `src/modules`. We then create the `"HelloWorldModule.h"` file in the `include/modules/helloworld` directory, and the `"HelloWorldModule.cpp"` file in the `src/modules/helloworld` directory. These two files will form the base code for our module.
 
 ### Setting up the header file
 
@@ -199,12 +199,12 @@ We now have to add the module to the build (that is, we create a target for the 
 ```cmake
 if (${IS_CROSS} STREQUAL "TRUE")
 	set (CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed")
-	add_library(HelloWorldModule SHARED "helloworldmodule/helloworldmodule.cpp" "../../include/modules/helloworldmodule/helloworldmodule.h")
+	add_library(HelloWorldModule SHARED "helloworld/HelloWorldModule.cpp" "../../include/modules/helloworld/HelloWorldModule.h")
 	target_link_libraries(helloworldmodule luatables lua pthread boost_system-mt boost_log-mt boost_log_setup-mt boost_thread-mt)
 	set(Boost_USE_MULTITHREADED ON)
 else()
 	set (CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed")
-	add_library(HelloWorldModule SHARED "helloworldmodule/helloworldmodule.cpp" "../../include/modules/helloworldmodule/helloworldmodule.h")
+	add_library(HelloWorldModule SHARED "helloworld/HelloWorldModule.cpp" "../../include/modules/helloworld/HelloWorldModule.h")
 	target_link_libraries(HelloWorldModule luatables lua5.1 dl pthread boost_system boost_log_setup boost_log boost_thread dl)
     set(Boost_USE_MULTITHREADED ON)
 endif()
@@ -248,7 +248,9 @@ main = {
 return main
 ```
 
-That is, we add the ".module" file to the initialization of the system (that is, it's loaded at runtime, and not by another module). We then compile and build the module! It should now be running on our system!!!
+That is, we add the ".module" file to the initialization of the system (that is, it's loaded at runtime, and not by another module). Make sure len_init_modules is set to two. We then compile and build the module! It should now be running on our system!!!
+
+To compile and build, go to the root `/NAO/NAO-engine/` directory and run `./build.sh local`. Then enter into the `/build-local/bin/` folder and run `sudo ./pineapple`
 
 ### More tutorials
 
