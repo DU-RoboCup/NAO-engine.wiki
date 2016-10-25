@@ -248,9 +248,7 @@ main = {
 return main
 ```
 
-That is, we add the ".module" file to the initialization of the system (that is, it's loaded at runtime, and not by another module). Make sure len_init_modules is set to two. We then compile and build the module! It should now be running on our system!!!
-
-To compile and build, go to the root `/NAO/NAO-engine/` directory and run `./build.sh local`. Then enter into the `/build-local/bin/` folder and run `sudo ./pineapple`
+That is, we add the ".module" file to the initialization of the system (that is, it's loaded at runtime, and not by another module). Make sure `len_init_modules` is set to two. We then compile and build the module! To compile and build, go to the root `/NAO/NAO-engine/` directory and run `./build.sh local`. Then enter into the `/build-local/bin/` folder and run `sudo ./pineapple`. It should now be running on our system!!!
 
 ### More tutorials
 
