@@ -147,7 +147,6 @@ What this does is exposes the Instance() function of our singleton class to the 
 This gives our final class cpp file:
 
 ```c++
-```c++
 #include "include/modules/helloworld/HelloWorldModule.h"
 
 REGISTER_MODULE(HelloWorldModule)
