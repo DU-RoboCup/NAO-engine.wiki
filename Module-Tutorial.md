@@ -200,7 +200,7 @@ We now have to add the module to the build (that is, we create a target for the 
 if (${IS_CROSS} STREQUAL "TRUE")
 	set (CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed")
 	add_library(HelloWorldModule SHARED "helloworld/HelloWorldModule.cpp" "../../include/modules/helloworld/HelloWorldModule.h")
-	target_link_libraries(helloworldmodule luatables lua pthread boost_system-mt boost_log-mt boost_log_setup-mt boost_thread-mt)
+	target_link_libraries(HelloWorldModule luatables lua pthread boost_system-mt boost_log-mt boost_log_setup-mt boost_thread-mt)
 	set(Boost_USE_MULTITHREADED ON)
 else()
 	set (CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed")
