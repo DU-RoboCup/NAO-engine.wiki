@@ -66,7 +66,6 @@ class HelloWorldModule : public Module {
 
                 void PrintHelloWorld();
 	private:
-                HelloWorldModule();
                 static HelloWorldModule* instance;
 };
 
