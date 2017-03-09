@@ -1,6 +1,6 @@
 # Inter-Module communication Tutorial
 
-Often, modules need to communicate between each other. In some cases, this communication is as simple as passing information from one module to the other. In other cases however, we need to request that a module perform an action, or make some information availible to us. In order to deal with this issue of inter-module communication, we have created two utilities - the Bazaar and Intents. 
+Often, modules need to communicate between each other. In some cases, this communication is as simple as passing information from one module to the other. In other cases however, we need to request that a module perform an action, or make some information available to us. In order to deal with this issue of inter-module communication, we have created two utilities - the Bazaar and Intents. 
 
 ## Overviews
 
@@ -17,7 +17,7 @@ The following methods are available in the Bazaar
 * `UpdateListing(std::string key, std::shared_ptr<boost_any> data):` This method updates the pointer with a given key. When this is done, all listeners are notified.
 * `Touch(std::string key):` This method notifies all listeners. Note that because the data is shared as a pointer, listeners are not notified when the data changes, only when the pointer to the data has changed and needs to be updated in the Bazaar (which is why we provide the touch method)
 * `AskRemove(std::string key):` This method asks that a key be removed from the store. This will only do so if nobody is listening to the key.
-* `ForceRemove(std::string key):` This method forcably removes a key from the store.
+* `ForceRemove(std::string key):` This method forcibly removes a key from the store.
 * `Subscribe(std::string key, Module* module, Intent int):` This method subscribes to a key in such a way that the Bazaar generates an intent on the given module whenever listeners are notified (when touch is called, or when updatelisting is called). This method returns a subscription ID, which can be used to unsubscribe from a key.
 * `Unsubscribe(std::string key, uint32_t id):` Using the ID key, a module can unsubscribe from future notifications.
 
@@ -29,7 +29,7 @@ An intent usually takes the following form:
 ```c++
 "Module-From/Module-To/Intent-Function/Arg1/Arg2/..../ArgN"
 ```
-We have provided an intent parser which can parse intents of this form, however it is not restricted for modules to ask for and recieve intents in this form. In fact, it is entirely up to the module developer to choose which intents are recieved and which are ignored, as well as define their own structure for intents. Because they are strings, this allows us pass arbitrary amounts of information in a simple, easy to parse, way. Strings are also convenient when sending requests remotely, which we explore farther in the remote intent tutorial.
+We have provided an intent parser which can parse intents of this form, however it is not restricted for modules to ask for and receive intents in this form. In fact, it is entirely up to the module developer to choose which intents are received and which are ignored, as well as define their own structure for intents. Because they are strings, this allows us pass arbitrary amounts of information in a simple, easy to parse, way. Strings are also convenient when sending requests remotely, which we explore farther in the remote intent tutorial.
 
 ## Adding Module Communication
 
@@ -49,7 +49,7 @@ In the code above, we have our module's RunFrame method. As we can see, our modu
 "Global/Module-1/ChangeString/Goodbye World"
 ```
 
-In this, we're sending from global to module 1, we're calling the function ChangeString with argument "Goodbye World". Thus, we need to adapt our moudle from the hello world module tutorial a little bit.
+In this situation, we're sending an intent from **Global** to **Module-1**, we're calling the function `ChangeString` with argument "Goodbye World". Thus, we need to adapt our module from the hello world module tutorial a little bit.
 
 ```c++
 
@@ -64,7 +64,7 @@ bool RunFrame() {
 
 We first parameterize the module, adding a string variable.
 
-Next, we have to teach the module to use intents. Let's create a function in Module 1 called change string (All it does is update the string).
+Next, we have to teach the module to use intents. Let's create a function in Module-1 called change string (All it does is update the string).
 
 ```c++
 // In module 1 (both header and file)
@@ -73,40 +73,55 @@ void ChangeString(std::string newString) {
 }
 ```
 
-We then create what is the core of the module's intent processing system - the intent queue. By using a std::deque of intents, we can figure out what we're dealing with. Thus, first, in the header, create:
+We then create what is the core of the module's intent processing system - the intent queue. By using our PendingIntents data type, we can figure out what we're dealing with. Thus, first, in the header file, create:
 
 ```c++
-std::deque<Intent> pendingIntents;
+PendingIntents pending_intents;
 ```
 
 We now need to edit the process-intent method. Right now, the process-intent method is empty, our module ignores all intents. We don't want our module to ignore intents, so we are going to save them in the queue. Thus, we change the `ProcessIntent(Intent i)` method to be:
 
 ```c++
 bool ProcessIntent(Intent &intent) {
-    pendingIntents.push_back(intent);
+    pending_intents.push_back(intent);
     return true;
 }
 ```
 
-Remember, we never do any processing of intents in the ProcessIntent method. Why is this? The process intent method is actually called by the calling function which means that the module creating the intent has to do all of the work on it's time. That's not how we designed them. Thus, all we do in our processing function is read the intents into a queue. Next, we actually add the code to deal with the intent (which will go in the RunFrame method). OUr new RunFrame looks like this:
+Remember, we never do any processing of intents in the ProcessIntent method. Why is this? The process intent method is actually called by the calling function which means that the module creating the intent has to do all of the work on it's time. That's not how we designed them. Thus, all we do in our processing function is read the intents into a queue. Next, we actually add the code to deal with the intent (which will go in the RunFrame method). Our new RunFrame method looks like this:
 
 ```c++
 // Module 1 RunFrame
 bool RunFrame() {
     if (!pendingIntents.empty()) {
-        ParsedIntent PI = Intent::Parse(pendingIntents.pop_front());
-        myString = PI[2];
+        //Use try catch blocks so your module doesn't crash if an invalid intent is passed to it.
+        try { 
+            ParsedIntent PI = pending_intents.pop_front().Parse();
+            myString = PI[2];
+            /* Method calling is done here. In the future this will be handled automatically.
+               For now you can use string comparison checks using if statements or try catch blocks.
+               You can also use function pointers or a macro. This might look something like:
+               std::unordered_map<std::string, std::function<void(std::string)>> function_map = {
+                   {"ChangeString", std::bind(&Module-1::ChangeString, this, std::placeholders::_1)},
+                   ...
+               };
+            */
+        } catch(const std::exception &e) {
+            LOG_WARNING << "Intent Parsing Exception: " << e.what();
+        }
     }
     std::cout << myString << std::endl;
 }
 ```
 
-We use the Intent::Parse to split the string into a string array, and then take the third element from the parse (that is, "Goodbye World" in our example), and set the value of the string to this new value. 
+We use the `Parse()` method (which is declared in the Intent struct) to split the string into a vector of strings, and then take the third element of the resulting vector (that is, "Goodbye World" in our example), and set the value of the string to this new value. After that we call the appropriate method in the module (ChangeString), as specified in the second element of the ParsedIntent vector, to update the `myString` variable.
 
-All we've done is check if we can update the value in each frame, and if we can, we do so. Notice that this update happens in the order that the intents were recieved. A module may choose to implement a more complicated intent system, such as adding priorities to intents, or some other complicated scheduling method. This is one of the reasons that we chose to leave the intent system open ended.
+**NOTE:** as mentioned above in the code example, the way module methods get called from the given Intent will be changed to occur automatically. For now you have to handle this yourself.
+
+All we've done is check if we can update the value in each frame, and if we can, we do so. Notice that this update happens in the order that the intents were received. A module may choose to implement a more complicated intent system, such as adding priorities to intents, or some other complicated scheduling method. This is one of the reasons that we chose to leave the intent system open ended.
 
 ### Adding Bazaar Support
 
 TBD.
  
-Congratulations! You can now parse intents in your module! For more information, check out the tutorials below:
+Congratulations! You can now parse intents in your module! For more information, check out the other tutorials (in the side bar):
