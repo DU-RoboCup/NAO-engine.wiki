@@ -97,7 +97,6 @@ bool RunFrame() {
         //Use try catch blocks so your module doesn't crash if an invalid intent is passed to it.
         try { 
             ParsedIntent PI = pending_intents.pop_front().Parse();
-            myString = PI[3];
             /* Method calling is done here. In the future this will be handled automatically.
                For now you can use string comparison checks using if statements or try catch blocks.
                You can also use function pointers or a macro. This might look something like:
