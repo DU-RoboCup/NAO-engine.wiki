@@ -97,7 +97,7 @@ bool RunFrame() {
         //Use try catch blocks so your module doesn't crash if an invalid intent is passed to it.
         try { 
             ParsedIntent PI = pending_intents.pop_front().Parse();
-            myString = PI[2];
+            myString = PI[3];
             /* Method calling is done here. In the future this will be handled automatically.
                For now you can use string comparison checks using if statements or try catch blocks.
                You can also use function pointers or a macro. This might look something like:
@@ -106,6 +106,14 @@ bool RunFrame() {
                    ...
                };
             */
+            if(PI[2] == "ChangeString")
+            {
+                /* You should probably ensure that the given value types match the functions input.
+                   By default every argument in the ParsedIntent is a string, so convert these values
+                   Appropriately. See http://en.cppreference.com/w/cpp/header/string under 
+                   the section titled: Numeric conversions */
+                ChangeString(PI[3]);
+            }
         } catch(const std::exception &e) {
             LOG_WARNING << "Intent Parsing Exception: " << e.what();
         }
