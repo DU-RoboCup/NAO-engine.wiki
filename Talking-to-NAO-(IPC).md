@@ -1,5 +1,3 @@
-# Talking to NAO (IPC)
----
 ## Overview
 ![UML Diagram of communication process](https://lh3.googleusercontent.com/wr8BvX9MqChrvD6bxgPZJ6V5IuxIifKSxKHkzauHgS5RDXhfMglNwb0EzJrklvNgBukHWZ1bJZFAVoU=w3200-h1527)
 
