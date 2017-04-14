@@ -137,7 +137,7 @@ In this step, we use the LOG_DEBUG to print information in each of the callbacks
 
 Finally, we need to expose the module for dynamic loading. To do this, we add the following code to the top of the cpp under the include statement:
 
-````c++
+```c++
 REGISTER_MODULE(HelloWorldModule)
 ```
 
