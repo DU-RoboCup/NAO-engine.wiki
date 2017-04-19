@@ -19,16 +19,13 @@ The entire DU-Robocup system can be installed using Vagrant, a provider for virt
 
 Change directories to the new folder which will contain your vagrant environment and download the file here: https://raw.githubusercontent.com/DU-RoboCup/vagrant-install/master/Vagrantfile and place it in this directory. It is necessary to replace the existing 'Vagrantfile' with our new version if one already exists.
 
-## Provisioning the Vagrant box:
+## Provisioning the Vagrant Environment:
 
-1. With the terminal you opened earlier, which should already located in the vagrant directory you created, create a new directory called NAO (`mkdir NAO`). This will create a shared folder between your computer and the virtual Vagrant environment where you can access the files on the Vagrant environment.
-2. Enter the command `vagrant up`. **NOTE: This script will take a long time, so be patient**. This will configure the vagrant box. 
+1. With the terminal you opened earlier, which should already located in the vagrant directory you created enter the command `vagrant up`. You'll answer a few questions to help us get set up, and then you're on your way! **NOTE: This script will take a long time, so be patient**. This will configure the Vagrant Environment, and install all of the dependencies/code. After this script is done, you're ready to start developing!
 
-## Finalizing the Provision:
+## Connecting to the Vagrant Environment
 
-1. Download the Linux 64-bit SDK as well as the Linux 64-bit cross compiler SDK for the NAO from [Aldebaran's website](https://community.ald.softbankrobotics.com/en/resources/software/language/en-gb). Note: You do have to create a free account to get the SDKs. Move the downloaded SDKs, in their archived formats, to the NAO/NAOSDKs directory (where you setup the Vagrant directory).
-2. Using the terminal that is still in the directory as the Vagrant folder you created, enter the command: `vagrant ssh`
-3. Finally, enter `cd NAO` then enter the command `sh setup.sh`. Follow the instructions given by the script, and the development environment should be properly setup afterward. Entering your github username and password will setup the Vagrant instance with your account at this point rather then later.
+To connect to the virtual machine (headless linux) all you need to do is navigate to the directory containing your Vagrantfile and type the command `vagrant ssh`. If the virtual box is not started, you will need to use the command `vagrant up`. If you want to shut down the VM you can use `vagrant halt`. 
 
 ## Installing and Building the Engine:
 
