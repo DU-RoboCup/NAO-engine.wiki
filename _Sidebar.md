@@ -26,3 +26,5 @@
     * [Scripts](https://github.com/DU-RoboCup/NAO-engine/wiki/Vagrant-Scripts)
 * **The Robot Environment**
     * [Overview](https://github.com/DU-RoboCup/NAO-engine/wiki/Robot-Overview)
+* **Misc**
+    * [Finding a Lost NAO](https://github.com/DU-RoboCup/NAO-engine/wiki/Finding-NAO)
