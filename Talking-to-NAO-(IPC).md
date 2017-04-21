@@ -1,5 +1,5 @@
 ## Overview
-![UML Diagram of communication process](https://lh3.googleusercontent.com/wr8BvX9MqChrvD6bxgPZJ6V5IuxIifKSxKHkzauHgS5RDXhfMglNwb0EzJrklvNgBukHWZ1bJZFAVoU=w3200-h1527)
+![UML Diagram of communication process](https://cdn.iridescent.io/index.php/apps/files_sharing/ajax/publicpreview.php?x=1119&y=452&a=true&file=InterprocessCOM.jpg&t=rviTarkRp2jxdy0&scalingup=0)
 
 ---
 
