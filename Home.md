@@ -1,7 +1,3 @@
-# Welcome to the NAO-engine wiki!
----
-This is the official wiki page for the University of Denver RoboCup Team. It contains all of our work as well as information and other resources about our team's project. 
-
 
 ## Contents
 
@@ -16,6 +12,7 @@ This is the official wiki page for the University of Denver RoboCup Team. It con
          * [Inter-Module Communication Tutorial](https://github.com/DU-RoboCup/NAO-engine/wiki/Inter-Module-Communication-Tutorial)
          * [Inter-Module Communication](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-InterModule-Communication)
     * [Intents](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Intents)
+    * [Talking To NAO (IPC)](https://github.com/DU-RoboCup/NAO-engine/wiki/Talking-to-NAO-(IPC))
     * [The Bazaar (Shared Memory)](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Bazaar)
     * [Debugging](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Debugging)
     * [Watchdogs](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Watchdogs)
@@ -29,3 +26,5 @@ This is the official wiki page for the University of Denver RoboCup Team. It con
     * [Scripts](https://github.com/DU-RoboCup/NAO-engine/wiki/Vagrant-Scripts)
 * **The Robot Environment**
     * [Overview](https://github.com/DU-RoboCup/NAO-engine/wiki/Robot-Overview)
+* **Misc**
+    * [Finding a Lost NAO](https://github.com/DU-RoboCup/NAO-engine/wiki/Finding-NAO)
