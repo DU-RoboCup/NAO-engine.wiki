@@ -7,6 +7,8 @@ Please make sure to follow each step correctly.
 
 The entire DU-Robocup system can be installed using Vagrant, a provider for virtual boxes. This should let you set up the entire build and work environment without having to deal with dependencies (everything should just work perfectly). _Note: These instructions are for 64bit Linux Operating Systems, though they can easily be adapted to other operating systems with a few changes_
 
+**Note for Windows Users:** You need to install some UNIX tools for the installation to work properly. Download git for Windows [here](https://git-scm.com/download/win) and select "_Use Git and optional Unix tools for Windows Command Prompt_" if you wish to always use Command Prompt. Otherwise you **MUST** use the Git Bash terminal to complete the following instructions. 
+
 1. Download the latest version of Vagrant from [https://www.vagrantup.com/downloads.html](https://www.vagrantup.com/downloads.html). **AVOID USING YOUR PACKAGE MANAGER TO DOWNLOAD VAGRANT**. While rolling release Linux distributions like Arch and Gentoo likely have the up to date version, distro's like Ubuntu in our experience won't and this will cause issues.
 
 2. Download Virtual Box. You can use your package manager for this, we suggest getting the guest-additions package as well. The latest versions can be found [here](https://www.virtualbox.org/wiki/Downloads). If you have issues with getting virtualbox to work, the [Arch Wiki](https://wiki.archlinux.org/index.php/VirtualBox) has a good guide.
