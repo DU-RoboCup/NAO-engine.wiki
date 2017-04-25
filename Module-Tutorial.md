@@ -150,15 +150,6 @@ HelloWorldModule* HelloWorldModule::Instance() {
 	}
 	return HelloWorldModule::instance;
 }
-void HelloWorldModule::Reconfigure(std::string config_file, uint16_t id) {
-	this->ModuleID = id;
-
-	LuaTable mconfig = LuaTable::fromFile(config_file.c_str());
-	this->ModuleName = mconfig["name"].get<std::string>();
-	this->ModuleFPS = (int)mconfig["rfps"].get<double>();
-	this->ModulePriority = (int)mconfig["mprio"].get<double>();
-	this->ModuleThread = (int)mconfig["mthr"].get<double>();
-}
 bool HelloWorldModule::RunFrame() {
         PrintHelloWorld();
 	return true;
