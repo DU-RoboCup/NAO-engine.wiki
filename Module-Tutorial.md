@@ -102,15 +102,6 @@ HelloWorldModule* HelloWorldModule::Instance() {
 	}
 	return HelloWorldModule::instance;
 }
-void HelloWorldModule::Reconfigure(std::string config_file, uint16_t id) {
-	this->ModuleID = id;
-
-	LuaTable mconfig = LuaTable::fromFile(config_file.c_str());
-	this->ModuleName = mconfig["name"].get<std::string>();
-	this->ModuleFPS = (int)mconfig["rfps"].get<double>();
-	this->ModulePriority = (int)mconfig["mprio"].get<double>();
-	this->ModuleThread = (int)mconfig["mthr"].get<double>();
-}
 bool HelloWorldModule::RunFrame() {
         PrintHelloWorld();
 	return true;
@@ -134,6 +125,8 @@ void HelloWorldModule::PrintHelloWorld() {
 ```
 
 In this step, we use the LOG_DEBUG to print information in each of the callbacks. In each frame, we run the `PrintHelloWorld()` method, like we wanted to in the goal of the tutorial. The only tricky function to understand is the Reconfigure method. In here, we open the .module configuration (more on this later), and read out the information using the luatables library from the core. This sets some of the configuration information for the module such as the name, required FPS and others. **NOTE: In future versions, this method will be moved to the core, PLEASE DO NOT USE IT FOR INITIALIZATION. Instead, use the `Install` function.** We also ignore all intents. Our module does not recieve messages from other modules - for more information, and a tutorial on setting up intents, see the intent wiki page [HERE]().
+
+Notice here that we don't override the virtual Reconfigure() method. While this is possible, I wouldn't do it unless I knew what I wanted to do. Try to use the Install() method instead.
 
 Finally, we need to expose the module for dynamic loading. To do this, we add the following code to the top of the cpp under the include statement:
 
