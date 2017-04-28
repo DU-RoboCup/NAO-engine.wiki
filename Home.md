@@ -28,3 +28,4 @@
     * [Overview](https://github.com/DU-RoboCup/NAO-engine/wiki/Robot-Overview)
 * **Misc**
     * [Finding a Lost NAO](https://github.com/DU-RoboCup/NAO-engine/wiki/Finding-NAO)
+    * [Windows Problems](https://github.com/DU-RoboCup/NAO-engine/wiki/Windows-Problems)
