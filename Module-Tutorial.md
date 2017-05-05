@@ -26,12 +26,15 @@ The header guards prevent the module header file from being included more than o
 #define HelloWorldModule
 
 #include "include/common.h"
+#include "include/modules/module.h"
+#include "include/memory/intent.h"
+#include "include/debug/debugging.h"
+
 
 class HelloWorldModule : public Module {
 	public:
                 static HelloWorldModule* Instance();
 
-		void Reconfigure(std::string config_file, uint16_t id);
 		bool RunFrame();
 		bool ProcessIntent(Intent &i);
 		bool Install();
@@ -53,12 +56,14 @@ Finally, we want to add the method that will print HelloWorld. Below is the fini
 #define HelloWorldModule
 
 #include "include/common.h"
+#include "include/modules/module.h"
+#include "include/memory/intent.h"
+#include "include/debug/debugging.h"
 
 class HelloWorldModule : public Module {
 	public:
                 static HelloWorldModule* Instance();
 
-		void Reconfigure(std::string config_file, uint16_t id);
 		bool RunFrame();
 		bool ProcessIntent(Intent &i);
 		bool Install();
