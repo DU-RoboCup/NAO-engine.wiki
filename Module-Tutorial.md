@@ -7,13 +7,13 @@ Most people will want to add modules to extend the code. This tutorial should go
 To begin, we need to create the files necessary for the module. In this tutorial, we will create a module that prints "Hello World" to the screen every time that its' frame is called. This module is going to be called "HelloWorld", and so, we first create two folders, both called `helloworld`, one in the folder `include/modules` and one in the folder `src/modules`. We then create the `"HelloWorldModule.h"` file in the `include/modules/helloworld` directory, and the `"HelloWorldModule.cpp"` file in the `src/modules/helloworld` directory. These two files will form the base code for our module.
 
 ### Setting up the header file
-
+_NOTE:_ Never, ever, ever make your header guards identical to your classname or filename. Trust me on this one :(
 We now want to set up the header files. Open the `"HelloWorldModule.h"` file we just created, and add the header guards. Your file should now look like:
 
 ```c++
 /* HelloWorldModule header */
-#ifndef HelloWorldModule
-#define HelloWorldModule
+#ifndef _HelloWorldModule_H_
+#define _HelloWorldModule_H_
 
 #endif /*HelloWorldModule*/
 ```
@@ -22,8 +22,8 @@ The header guards prevent the module header file from being included more than o
 
 ```c++
 /* HelloWorldModule header */
-#ifndef HelloWorldModule
-#define HelloWorldModule
+#ifndef _HelloWorldModule_H_
+#define _HelloWorldModule_H_
 
 #include "include/common.h"
 #include "include/modules/module.h"
@@ -52,8 +52,8 @@ Finally, we want to add the method that will print HelloWorld. Below is the fini
 
 ```c++
 /* HelloWorldModule header */
-#ifndef HelloWorldModule
-#define HelloWorldModule
+#ifndef _HelloWorldModule_H_
+#define _HelloWorldModule_H_
 
 #include "include/common.h"
 #include "include/modules/module.h"
