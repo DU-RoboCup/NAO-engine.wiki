@@ -30,9 +30,9 @@ std::pair<hal_data *, int val> find_res = shared_mem.find("juicyData");
 hal_data *shared_data_accessor = find_res.first;
 //Beware of nullptr undefined behavior...this is just a lazy safety check.
 if (!shared_data_accessor.first) { std::cout << "Failed to find" << std::endl; return; } 
-shared_data_accessor->actuator_semaphore.wait();
+while(!(sem_trywait(semaphore)) LOG_DEBUG << "Still waiting...";
 //...some code
-shared_data_accessor->actuator_semaphore.post();
+sem_post(semaphore);
 ```
 
 Final Note on Boost.Interprocess: Objects which are going to be stored in inteprocess memory require some caution on creation. Data types such as `std::vector<>` and `std::string` which require heap allocation _**will not work**_ with boost.interprocess. Boost Interprocess has specialized data types for this purpose. Please refer to the [Boost Documentation](http://www.boost.org/doc/libs/1_63_0/doc/html/interprocess.html) if you make any changes to this.
