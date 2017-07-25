@@ -129,6 +129,105 @@ All we've done is check if we can update the value in each frame, and if we can,
 
 ### Adding Bazaar Support
 
-TBD.
+**Word of Caution:** The Bazaar is NOT thread safe by default. Please consider this when using it.
+
+As you may have noticed, the Intent message passing system is simple and works well for allowing modules to communicate with each other for simple messages. The Intent system, however, was not designed for efficiently passing messages which require large amounts of data, or for modules which may be required to receive and process data from multiple modules each time the module is run (_note_: The default `Parse()` method for Intent's runs in O(n) time). For more complicated inter-module communication scenarios we need to use the Bazaar. 
+
+The Bazaar, as previously stated, is a global memory pool for storing any type of data and allowing any number of modules to access it. It essentially designed around the Publisher-Subscriber model, where notifications of data change are sent as intents defined on Subscription.  To allow any type of data to be stored in the Bazaar we take advantage of the type **boost::any** which gets dynamically interpreted on variable assignment, however all type information about the object originally assigned is lost. Objects of type boost::any must be cast using `boost::any_cast<Type To Cast To>(Object)`. Since everything in the Bazaar is stored as a `std::shared_ptr<boost::any>` this can lead to some interesting issues. In this tutorial we will show a few variations of using the Bazaar.
+
+```c++
+// Module 1: Create and Subscribe
+...
+// First we insert some data into the Bazaar
+void initialize_bazaar_data()
+{
+    //first we create our data
+    float c_array_data[] = {1.2f, 2.4f, 4.6f};
+    std::vector<float> cpp_dynamic_data = {3.45f, 5.323f, 12.4f};
+    std::array<int, 3> cpp_array_data = {1,2,3};
+    //Now lets put the data in the Bazaar
+    Bazaar::Vend("c_array_data", std::make_shared<boost::any>(c_array_data));
+    //obviously the key need not be the same as the variable name.
+    Bazaar::Vend("dynamic sized array", std::make_shared<boost::any>(cpp_dynamic_data));
+    Bazaar::Vend("cpp array", std::make_shared<boost::any>(cpp_array_data));
+}
+```
+
+The Bazaar now contains three Key Value pairs with pointers to our data. We will now show how to efficiently read and manipulate that data in a way where we won't make any copies.
+
+```c++
+// Module 2: Subscribe and modify the data
+//These variables should go in the private section of your header file
+
+//Variables to point to data in the Bazaar
+float *array_of_floats;
+std::vector<float> *dynamic_data;
+std::array<int, 3> *cpp_array;
+
+//Shared pointers to the boost::any data
+std::shared_ptr<boost::any> any_0, any_1, any_2;
+//Subscription id's
+const uint32_t sub_id_0, sub_id_1, sub_id_2;
+
+void access_bazaar_data()
+{
+    //First we subscribe to the data
+    sub_id_0 = Bazaar::Subscribe("c_array_data", this->instance, "Module2/c_array_data/notify modification");
+    sub_id_1 = Bazaar::Subscribe("dynamic sized array", this->instance, "Module2/dynamic sized array/notify modification");
+    sub_id_2 = Bazaar::Subscribe("cpp array", this->instance, "Module2/cpp array/notify modification");
+   
+   //Now we can get pointers to the data
+   any_0 = Bazaar::Get("c_array_data");
+   any_1 = Bazaar::Get("dynamic sized array");
+   any_2 = Bazaar::Get("cpp array");
+}
+```
+Now that we have subscribed to the data any have pointers to the KV pairs, we can transform the data back to it's original state. This part gets a little messy.
+
+```C++
+//Module 2 Continued
+
+...
+bool RunFrame()
+{
+    ...
+    read_bazaar_data();
+    insert_pi();
+    ...
+}
+....
+
+void read_bazaar_data()
+{
+    try
+    {
+	    //Notice the difference between casting a c-style array and STL objects.
+	    array_of_floats = boost::any_cast<float *>(*any_0);
+	    dynamic_array = boost::any_cast<std::vector<float>>(&*any_1);
+	    cpp_array = boost::any_cast<std::array<int, 3>(&*any_2);
+	    
+    } catch(const boost::bad_any_cast &e) {
+	    LOG_WARNING << "Error with boost anycast: " << e.what();
+    }
+}
+
+//Ok lets modify the data and notify the subscribers.
+void insert_pi()
+{
+    array_of_float[0] = 3.14f;
+    Bazaar::Touch("c_array_data");
+    (*dynamic_array)[0] = 3.14f;
+    Bazaar::Touch("dynamic sized array");
+    (*cpp_array)[0] = 314;
+    Bazaar::Touch("cpp array");
+}
+```
+We have now updated the data in the Bazaar and notified all subscribers of the change. The heavy use of pointers here makes things appear a bit messy, however we have not created any duplicates of the data modified, thus it is more efficient. For more examples see:
+
+- The Global Clock used by the watchdog in main.cpp
+- The Inter-module communication between Kinematics and NAOInterface.
+- The Tutorial on communicating with NAOInterface (tdb).
  
+---
+
 Congratulations! You can now parse intents in your module! For more information, check out the other tutorials (in the side bar):
