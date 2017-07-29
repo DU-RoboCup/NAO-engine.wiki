@@ -11,6 +11,8 @@
          * [Module Development Tutorial](https://github.com/DU-RoboCup/NAO-engine/wiki/Module-Tutorial)
          * [Inter-Module Communication Tutorial](https://github.com/DU-RoboCup/NAO-engine/wiki/Inter-Module-Communication-Tutorial)
          * [Inter-Module Communication](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-InterModule-Communication)
+         * [Tutorial: Interacting With the Nao](https://github.com/DU-RoboCup/NAO-engine/wiki/Tutorial:-Interactive-with-the-NAO)
+
     * [Intents](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Intents)
     * [Talking To NAO (IPC)](https://github.com/DU-RoboCup/NAO-engine/wiki/Talking-to-NAO-(IPC))
     * [The Bazaar (Shared Memory)](https://github.com/DU-RoboCup/NAO-engine/wiki/Architecture-Bazaar)
