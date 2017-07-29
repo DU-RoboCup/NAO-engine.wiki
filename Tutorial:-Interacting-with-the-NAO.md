@@ -1,4 +1,4 @@
-# Tutorial: Interactive with the NAO
+# Tutorial: Interacting with the NAO
 ---
 In the following tutorial, we will demonstrate how to write a module capable of directly communicating with the NAO's hardware. You will be able to both read sensor values and write hardware values to the NAO using the NAOInterface. Please make sure you review the following material before continuing:
 
