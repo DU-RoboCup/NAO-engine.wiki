@@ -304,7 +304,8 @@ bool Kinematics::get_hardware_data()
 	}
 	return false;
 
-//Cool we now have the ability to receive and interpret **ALL** of the sensor and actuator data that NAO gives Interface and NAOInterface gives us! Pretty neat! Maybe a little confusing? Ok, I'll explain the what I consider the most wtf part:
+```
+Cool we now have the ability to receive and interpret **ALL** of the sensor and actuator data that NAO gives Interface and NAOInterface gives us! Pretty neat! Maybe a little confusing? Ok, I'll explain the what I consider the most wtf part:
 ```c++
 //Header file:
 private:
