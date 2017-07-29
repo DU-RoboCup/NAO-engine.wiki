@@ -322,7 +322,8 @@ sensor_vals = (boost::any_cast<std::vector<float>>(&*sensor_values_dt)); //immut
 ##### Some Closure
 Ok, the reason we do this is to ensure only one copy of the already once-copied data exists in the system which can be shared between modules. Were assigning the end result to two `std::vector<float> *`, who will have direct access to the data. Now for the casting bit... Because we are getting a value of type `std::shared_ptr<boost::any>` we must deference the pointer before we cast like so:
 ```c++ 
-auto deref_cast = boost::any_cast<std::vector<float>>(*actuator_values_dt);
+auto deref_cast = boost::any_cast<std::vector<float>>(*actuator_values_dt); //ERROR
+std::vector<flaot> actuator_vals = boost::any_cast<std::vector<float>>(&*actuator_values_dt); //Correct!
 ``` 
 The problem with this is it gives us a **copy** of the data. No, we need a pointer to the original data in the bazaar, to we get the reference of the deference'd, cast data, then assign the reference of that data to a pointer of our own `std::vector<float> actuator_data`. It's a little confusing but allows for faster performance and less memory usage. **note: The reference of the referenced pointer bit only applies to STL containers. A C-Style array does not need this part (check out NAOInterface)**.
 
