@@ -1,5 +1,4 @@
-# Tutorial: Interacting with the NAO
----
+
 In the following tutorial, we will demonstrate how to write a module capable of directly communicating with the NAO's hardware. You will be able to both read sensor values and write hardware values to the NAO using the NAOInterface. Please make sure you review the following material before continuing:
 
 * [The Module Development Tutorial](https://github.com/DU-RoboCup/NAO-engine/wiki/Module-Tutorial)
@@ -7,7 +6,7 @@ In the following tutorial, we will demonstrate how to write a module capable of 
 * [Talking to the NAO (IPC)](https://github.com/DU-RoboCup/NAO-engine/wiki/Talking-to-NAO-%28IPC%29)
 * NAOInterface API (tbd)
 
-Awesome! With those prerequisites out of the way you'll be able to jump right in and create _fantastically efficient_ and most importantly _safe_ modules that will make the NAO do things other then just sit there and complain about being bored all day or whine all day to other robots about his depression causing [Steve](https://www.indy100.com/article/steve-suicidal-robot-killed-drowned-fountain-washinton-knightscope-7851356) to off himself.
+Awesome! With those prerequisites out of the way you'll be able to jump right in and create _fantastically efficient_ and most importantly _safe_ modules that will make the NAO do things other then just sit there and stare at you.
 
 ---
 ## Overview
@@ -32,7 +31,7 @@ After this code gets executed, we will have a copy of both the most recent Senso
 1. `sensor_data`
 2. `actuator_data`
 
-However, due to objects being stored in the Bazaar as the type `boost::any` great flexibility is allowed for the data that can be stored at the cost of some headaches with converting the data in the Bazaar to usable types. The biggest advantage to this is one global map containing data shared between modules (**note: Modules must be assigned the same thread, the bazaar is not thread safe. The thread of a module is configured in the `config.module` file)**. We'll cover more on accessing and modifying data from the Bazaar in the latter section labeled "Working with the Bazaar".
+However, due to objects being stored in the Bazaar as the type `boost::any` great flexibility is allowed for the data that can be stored at the cost of some headaches with converting the data in the Bazaar to usable types. The biggest advantage to this is one global map containing data shared between modules (**note: Modules must be assigned the same thread, the bazaar is not thread safe. The thread of a module is defined in the `config.module` file by you, the module developer)**. We'll cover more on accessing and modifying data from the Bazaar in Part 2 of this tutorial.
 
 ---
 ## Creating Your Module For Basic Interaction
@@ -88,7 +87,7 @@ bool HelloNao::Uninstall()
 // ================== END REQUIRED MODULE FUNCTION  ================== //
 
 
-//Not Strictly required since we're using the singleton pattern, but I like using a constructor. Just ensure the constructor is private.
+//The Constructor is not strictly required since we're using the singleton pattern, but I like using a constructor. Just ensure the constructor is private.
 HelloNao::HelloNao()
 {
 	LOG_DEBUG << "The Hello Nao module has been constructed";
@@ -130,21 +129,21 @@ private:
 #endif /*HelloNao*/
 ```
 
-And that concludes our initial setup for our module. It should compile and run perfectly well in the NAOEngine in this current state. As a suggestion for moving forward, I highly check that it actually does build and run in NAOInterface before moving forward. 
+And that concludes our initial setup for our module. It should compile and run perfectly well in the NAOEngine in this current state. As a suggestion for moving forward, I highly recommend checking that it actually does compile and run properly on the NAOEngine before moving forward. 
 
 ---
 ### Part 2. Communicating with the NAO's hardware
 
-Okay, here's where things get interesting. We're going to do something crazy for efficiency that will result in catastrophic and undefinable results if the NAOInterface and your module run in different threads. What were going to do now is directly modify those two vectors of data `std::vector<float> sensor_data` and `std::vector<float> actuator_data` created by another module, directly with 0-copies needing to be made, and in blazing fast constant time access using the power of the Bazaar and Pointers. If you feel like you're currently weak on your understanding of pointers in C++, get ready for some fun insane uses of them. Trust me in the end though, it's worth it for the speed!!! But first, we must learn some dark magic.
+Okay, here's where things get interesting. We're going to do something crazy for efficiency that will result in catastrophic and undefinable results if the NAOInterface Module and your module run in different threads. What were going to do now is directly modify those two vectors of data `std::vector<float> sensor_data` and `std::vector<float> actuator_data` created by another module, directly with 0-copies needing to be made, and with blazing fast constant time access using the power of the Bazaar and Pointers. If you feel like you're currently weak on your understanding of pointers in C++, get ready for some fun insane uses of them. Trust me in the end though, it's worth it for the speed!!! But first, we must learn some dark magic.
 
 #### A brief aside on Boost.Any
-If your familiar with the laxness of pythons duck typing variable assignment (i.e. if it looks like a duck and quacks like a duck, it's probably a duck), then I have a special treat for you. C++ has support for something similar, but not as friendly, as the C++ ISO committee get anxious around anything resembling a duck (ever since the incident in '99). Nonetheless, `boost::any` and the recently approved `std::any` in ISO C++17 allows for **Dynamic Typing!** How cool is that? For example:
+If you're familiar with the laxness of pythons duck typing variable assignment (i.e. if it looks like a duck and quacks like a duck, it's probably a duck), then I have a special treat for you. C++ has support for something similar, but not as friendly, as the C++ ISO committee get anxious around anything resembling a duck (ever since the incident in '99). Nonetheless, `boost::any` and the recently approved `std::any` in ISO C++17 allows for **Dynamic Typing!** How cool is that? For example:
 ```c++
 int apples = 42;
 apples = "I like apples"; //COMPILE ERROR
-boost::any apples = 42;
-apples = "I like apples"; //Compiles Fine!
-apples = 3.14562f; //Compiles Fine!
+boost::any better_apples = 42;
+better_apples = "I like apples"; //Compiles Fine!
+better_apples = 3.14562f; //Compiles Fine!
 ```
 We can turn anything into a `boost::any` object trivially, but converting it back is a pain since the `typeid` of a boost any object is just `any`. Here's an example of the incorrect and correct ways to use boost any.
 
@@ -164,15 +163,17 @@ try
     std::cout << cast_apples << '\n';
     std::string cast_apples_2 = boost::any_cast<std::string(apples2);
     std::cout << "I have " << cast_apples_2 << '\n';
+} catch(const boost::bad_any_cast &e) {
+    std::cerr << "Error! Bad cast: " << e.what() << std::endl;
 }
 ```
-This is just a simple example, but imagine the power of creating hashmaps with value types of boost::any! That's exactly what we do and it lets us store ANYTHING, any type of data, accessible in constant or logarithmic time! It's just a small example of the awesome power of modern C++.
+This is just a simple example, but imagine the power of creating hashmaps with value types of `boost::any`! That's exactly what we do and it lets us store ANYTHING, any type of data, accessible in constant or logarithmic time (depending on whether you use `std::unordered_map` or `std::map` respectively)! It's just a small example of the awesome power of modern C++.
 
 #### Modifying the Module
 
-We can now modify our module. You may ask why the `boost::any_cast<...>(...)` below are so odd, well that's because the KV pair type in the Bazaar is: `std::map<std::string, std::shared_ptr<boost::any>>`, thus we need to deference the pointer before any cast operation. 
+We can now modify our module. You may ask why the `boost::any_cast<...>(...)` below are so odd, well that's because the KV pair type in the Bazaar is: `std::map<std::string, std::shared_ptr<boost::any>>`, thus we need to deference the pointer before any cast operation can be performed. 
 
-We will now add functionality to subscribe to the Bazaar data NAOInterface has created as well as functionality to update the data. In the last part of this tutorial, we will make the NAO's head move back and forth.
+We will now add functionality to subscribe to the Bazaar data NAOInterface has created as well as functionality to update the data. In the last part of this tutorial, we will make the NAO's head move left and right.
 
 Let's begin by updating our header file with all the stuff we need:
 ```c++
@@ -249,7 +250,7 @@ HelloNao::HelloNao()
 
 /**
   * \brief initialize_bazaar_access: Attempts to access hardware data from the bazaar.
-  *                                  Updates the variable subscribe_return_code depending on whether access succeeded.
+  *  Updates the variable subscribe_return_code depending on whether access succeeded.
   **/
 void HelloNao::initialize_bazaar_access()
 {
@@ -285,11 +286,11 @@ bool Kinematics::get_hardware_data()
 	try
 	{
 		//Ensure our arrays were properly setup from the Bazaar initialization
-		//WARNING: It gets complicated here. I'll explain afterward whats going on.
+		//WARNING: It gets complicated here. I'll explain afterward what's going on.
 		if(subscribe_return_code)
 		{
-			sensor_vals = (boost::any_cast<std::vector<float>>(&*sensor_values_dt)); //immutable
-			actuator_vals = (boost::any_cast<std::vector<float>>(&*actuator_values_dt)); //mutable
+			sensor_vals = boost::any_cast<std::vector<float>>(&*sensor_values_dt); //immutable
+			actuator_vals = boost::any_cast<std::vector<float>>(&*actuator_values_dt); //mutable
 		}
 		else
 		{
@@ -303,9 +304,9 @@ bool Kinematics::get_hardware_data()
 		LOG_WARNING << "A Bad Boost anycast occurred: " << e.what();
 	}
 	return false;
-
+}
 ```
-Cool we now have the ability to receive and interpret **ALL** of the sensor and actuator data that NAO gives Interface and NAOInterface gives us! Pretty neat! Maybe a little confusing? Ok, I'll explain the what I consider the most wtf part:
+Cool, we now have the ability to receive and interpret **ALL** of the sensor and actuator data that NAOqi and NAOInterface gives us! Pretty neat! Maybe a little confusing? Ok, I'll explain the what I consider the most confusing part:
 ```c++
 //Header file:
 private:
@@ -316,21 +317,109 @@ private:
 ...
 
 sensor_vals = (boost::any_cast<std::vector<float>>(&*sensor_values_dt)); //immutable
-			actuator_vals = (boost::any_cast<std::vector<float>>(&*actuator_values_dt)); //mutable
+actuator_vals = (boost::any_cast<std::vector<float>>(&*actuator_values_dt)); //mutable
 ...
-
 ```
+
 ##### Some Closure
 Ok, the reason we do this is to ensure only one copy of the already once-copied data exists in the system which can be shared between modules. Were assigning the end result to two `std::vector<float> *`, who will have direct access to the data. Now for the casting bit... Because we are getting a value of type `std::shared_ptr<boost::any>` we must deference the pointer before we cast like so:
 ```c++ 
-auto deref_cast = boost::any_cast<std::vector<float>>(*actuator_values_dt); //ERROR
-std::vector<flaot> actuator_vals = boost::any_cast<std::vector<float>>(&*actuator_values_dt); //Correct!
+auto deref_cast = boost::any_cast<std::vector<float>>(*actuator_values_dt);
 ``` 
-The problem with this is it gives us a **copy** of the data. No, we need a pointer to the original data in the bazaar, to we get the reference of the deference'd, cast data, then assign the reference of that data to a pointer of our own `std::vector<float> actuator_data`. It's a little confusing but allows for faster performance and less memory usage. **note: The reference of the referenced pointer bit only applies to STL containers. A C-Style array does not need this part (check out NAOInterface)**.
+The problem with this is it gives us a **copy** of the data. No, we need a pointer to the original data in the bazaar, to we get the reference of the deference'd, cast data, then assign the reference of that data to a pointer of our own `std::vector<float> actuator_data`. It's a little confusing but allows for faster performance and less memory usage. **note: The reference of the referenced pointer bit only applies to STL containers. A C-Style array does not need this part (check out NAOInterface)**. So, for STL containers the end result should look like this:
+```c++
+std::vector<float> *deref_cast_ptr = boost::any_cast<std::vector<float>>(&*actuator_values_dt);
+```
 
 ### Part 3  Testing by Making the Head Move...
 
 ---
 
+Alright, now that we have all of the initial infrastructure setup for communicating with hardware values on the NAO it's time to actually make the NAO move! The NAO has a TON of sensors and actuators, so many that you will need to probably constantly refer to the list found on [Aldabaran's website](http://doc.aldebaran.com/2-1/family/nao_dcm/actuator_sensor_names.html). The picture below (courtesy of Aldabran) should give you a general idea of the complexity of these robots.
+![enter image description here](http://doc.aldebaran.com/2-1/_images/hardware_jointname.jpg)
+
+#### The HardwareMap Class
+Due to the way our system works, and to provide you as a Module Developer an easier experience, we created a class called the **HardwareMap**. The Hardware Map includes the enums with all of the hardware names as well as a special enum with reflection, this allows you to either put in the numerical value associated with an enum item (ex: `hmap[0]`) , or a string such as `hmap["lWristYaw"]` or without even the need for quotes so just `hmap[lWristYaw]'`. The HardwareMap class automatically handles safety for you, if you put in an invalid hardware components name, it'll simply throw an error rather then causing NaoQi to fail.  The HardwareMap class also automatically determines whether the value you put in is a sensor value or an actuator value, though the class does contain two separate `std::unordered_map` types for Sensor and Actuator values.
+
+#### Modifying our Module
+Okay, using the code we previously wrote we will add a function called `move_head()` as well as a `short` value for managing it's position so we can move it left or right.
+
+```c++
+//Header File Part 3
+class HelloNao : Module 
+{
+public:
+	...
+	void move_head();
+	...
+private:
+	...
+	short position = 0;
+	HardwareMap hmap;
+	...
+}
+```
+
+Note, since both `vector<float> *actuator_data;` and `vector<float> *sensor_data` are pointers we can't access them with `actuator_data[0] = ...`. We must first de-reference the pointer before we assign data. This is why assignments are done like this: `(*actuator_data)[0] = ...`
+
+```c++
+//Source File Part 3
+...
+void HelloNao::move_head()
+{
+	position = position % 3;  //This prevents integer overflows
+	
+	/**
+	  * Get the value for HeadYaw, HardwareMap returns values as std::pair<int, std::string>.
+	  * We only want the integer value so we can get the index in the actuator_data vector.
+	  * We also need the Sensor value so we know the current real value of the HeadYaw.
+	  **/
+	const int hya_index = hmap["headYawPositionActuator"].first;
+	const int hys_index = hmap["headYawPositionSensor"].first;
+	switch(position) {
+		case 0:
+			//move head +0.3 rad/
+			(*actuator_data)[hya_index] = (*sensor_data)[hys_index] + 0.3;
+			break;
+		case 1:
+			//move head back to origin
+			(*actuator_data)[hya_index] = (*sensor_data)[hys_index] - 0.3;
+			break;
+		case 2:
+			//move head -0.3 rad.
+			(*actuator_data)[hya_index] = (*sensor_data)[hys_index] - 0.3;
+			break;
+		case 3:
+			//move head back to origin
+			(*actuator_data)[hya_index] = (*sensor_data)[hys_index] + 0.3;
+			break;
+		default:
+			position = 0;
+			break;
+	}
+	set_hardware_data(); //Update data in the Bazaar which will get sync'd with NAOInterface
+	position++; //increment our position counter.
+}
+...
+//Update RunFrame to call move_head every time the HelloNao Module is run
+bool HelloNao::RunFrame()
+{
+	...
+	get_hardware_data(); //Make sure we have the latest hardware values from NAOInterface
+	move_head();
+	...
+	return true;
+}
+```
+
+Awesome, at this point your module will be to read sensor values and write position values to NAOqi, and when cross-compiled and copied, should run properly on the NAO.
+
+### Some Important Notes
+**Note 1:** As of the time of writing this tutorial, nothing in the NAOEngine checks for invalid hardware position values. If you try to set the HeadYaw position to be like 300 Radians, then NaoQi will simply drop the entire chain of values NAOInterface tried to set. Therefore you must be cautious (or implement a safety check in NAOEngine) when doing any Hardware Interaction.
+
+**Note 2:** This Module is just an example of direct hardware writes, there are no Kinematics calculations for your values. If you move the arm and don't recalculate the new Center Of Mass of the Nao, there's a good chance that the Nao will fall over. Therefore it's recommended for any real hardware control, to tell the Kinematics Module your value and let the Kinematics Module handle (or drop) all hardware position requests.
+
+**Note 3:** If you only need sensor values, ignore the two above notes and perform sensor readings exactly like I've done in this tutorial.
+
 # Advanced Data Collection
-This tutorial will show you how to effectively collection data from the various cameras, microphones, IMU's, and various other advanced sensors of the NAO. (TBD)
+This tutorial will show you how to effectively collection data from the cameras, microphones, IMU's, and various other advanced sensors of the NAO. We'll make a simple Edge Detection module using OpenCV and a simple Frequency Detection module (TBD: This is actually currently unimplemented in `hal_experimental` and `NAOInterface`).
